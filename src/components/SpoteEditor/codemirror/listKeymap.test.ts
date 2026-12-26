@@ -61,4 +61,22 @@ describe('listKeymap', () => {
     expect(run('Tab', '- a').handled).toBe(true)
     expect(run('Shift-Tab', '- a').handled).toBe(true)
   })
+
+  it.each([
+    ['restarts a following sibling that becomes a first child', 'Shift-Tab', '1. a\n   1. b\n   2. c', '1. a\n   1. b', '1. a\n1. b\n   1. c'],
+    ['keeps sub-items with the last item of a mixed selection', 'Tab', '- a\n  - b\n  - c\n- d\n  - e', 'c|d', '- a\n  - b\n    - c\n  - d\n    - e'],
+    ['keeps a tab-indented child under its parent', 'Tab', '1. a\n2. b\n\t- c', '2. b', '1. a\n   1. b\n       - c'],
+    ['nests a tab-indented item', 'Tab', '- a\n\t- b\n\t- c', '\t- c', '- a\n\t- b\n      - c'],
+    ['nests an under-indented item', 'Tab', '1. a\n  - b', '- b', '1. a\n   - b'],
+    ['gives each selected item its own width (Tab)', 'Tab', '1. a\n   - b\n   - c\n2. d', 'c|d', '1. a\n   - b\n     - c\n   2. d'],
+    ['gives each selected item its own width (Shift-Tab)', 'Shift-Tab', '1. a\n   - b\n     - c\n   - d', 'c|d', '1. a\n   - b\n   - c\n- d'],
+    ['moves the movable items when the selection starts at one that cannot', 'Shift-Tab', '- a\n  - b', 'a|b', '- a\n- b'],
+    ['leaves a quoted continuation line', 'Tab', '> - a\n>   more', 'more', '> - a\n>   more'],
+  ] as const)('%s', (_name, key, before, target, after) => {
+    // `target` is text on the cursor line, or `first|last` for a selection.
+    const [from, to] = target.split('|')
+    const head = before.lastIndexOf(to ?? from) + (to ?? from).length
+    const anchor = to ? before.indexOf(from) : head
+    expect(run(key, before, { anchor, head }).doc).toBe(after)
+  })
 })
