@@ -5,6 +5,7 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
 import { markdown } from '@codemirror/lang-markdown'
 import { wrapOnType } from './wrapOnType'
 import { markKeymap } from './markKeymap'
+import { listKeymap } from './listKeymap'
 import { linkClick } from './linkClick'
 import type { OpenLinkHandler } from '../command-core/openLink'
 import { applyAction } from './applyAction'
@@ -75,6 +76,7 @@ export function CodeMirrorEditor({ value, onChange, plugins, readOnly, autoFocus
       extensions: [
         history(),
         markKeymap,
+        listKeymap,
         keymap.of([...defaultKeymap, ...historyKeymap]),
         markdown(),
         ...(placeholder ? [cmPlaceholder(placeholder)] : []),
