@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.2](https://github.com/abergkvist/spote-editor/compare/spote-editor-v0.7.1...spote-editor-v0.7.2) (2026-12-26)
+
+
+### Fixed
+
+* keep list nesting valid for mixed selections, tabs and following siblings ([57ee75b](https://github.com/abergkvist/spote-editor/commit/57ee75b1f071b82eea02d1b0bc8e4d315f5ecd96))
+* Tab and Shift-Tab nest list items in raw mode ([a998eee](https://github.com/abergkvist/spote-editor/commit/a998eee43bbedc4dfa0c1251205d517c465cc31c))
+* Tab and Shift-Tab nest list items in raw mode ([a253936](https://github.com/abergkvist/spote-editor/commit/a2539360e2980fdc071383737d682947493d3088))
+
 ## [0.7.1](https://github.com/abergkvist/spote-editor/compare/spote-editor-v0.7.0...spote-editor-v0.7.1) (2026-11-02)
 
 
